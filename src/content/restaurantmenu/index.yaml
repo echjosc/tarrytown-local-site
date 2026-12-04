@@ -5,5 +5,5 @@ note: >-
 display:
   discriminant: file
   value:
-    file: /menus/restaurant/display/value/file.pdf
+    file: /menus/restaurant/display/value/file.png
     skipPdfParse: false
