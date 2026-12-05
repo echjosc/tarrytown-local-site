@@ -29,3 +29,25 @@ status = 301
 from = "/landing"
 to   = "/"
 status = 301
+
+# ---------- Shortcuts to the Keystatic editor ----------
+# 302 (temporary) so browsers don't cache these if the admin URL ever changes.
+[[redirects]]
+from = "/admin"
+to   = "/keystatic"
+status = 302
+
+[[redirects]]
+from = "/edit"
+to   = "/keystatic"
+status = 302
+
+[[redirects]]
+from = "/cms"
+to   = "/keystatic"
+status = 302
+
+[[redirects]]
+from = "/login"
+to   = "/keystatic"
+status = 302
