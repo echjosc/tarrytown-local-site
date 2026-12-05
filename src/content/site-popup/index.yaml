@@ -1,0 +1,14 @@
+enabled: true
+title: Test Popup
+description: This is a placeholder popup. Edit or turn it off in Keystatic under Global > Site Popup.
+image: '@assets/images/site-popup/placeholder.png'
+imageIsPoster: false
+buttons:
+  - text: View Calendar
+    url: /calendar
+    style: primary
+  - text: View Menu
+    url: /menu
+    style: secondary
+startDate: null
+endDate: null

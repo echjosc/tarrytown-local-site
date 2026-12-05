@@ -4,6 +4,7 @@ import VegaNav from "@/components/sections/VegaNav.astro";
 import Seo from "@/components/seo/Seo.astro";
 import Schema from "@/components/seo/Schema.astro";
 import FormSuccessModal from "@/components/ui/FormSuccessModal.astro";
+import SitePopup from "@/components/ui/SitePopup.astro";
 import "@/styles/global.css";
 import { Font } from "astro:assets";
 import { createReader } from "@keystatic/core/reader";
@@ -35,6 +36,7 @@ const {
 
 const reader = createReader(process.cwd(), keystaticConfig);
 const businessInfo = await reader.singletons.businessInfo.read();
+const sitePopup = await reader.singletons.sitePopup.read();
 
 // TEMP DEBUG — Safari blank-page investigation. Remove alongside the overlay.
 const debugBuildStamp = new Date().toISOString();
@@ -180,6 +182,7 @@ const footerWhatWeDoLinks = [
 		</main>
 
 		<FormSuccessModal />
+		<SitePopup popup={sitePopup} />
 
 		<VegaFooter
 			logoSrc={logoSrc}
