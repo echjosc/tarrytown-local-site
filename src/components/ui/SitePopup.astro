@@ -1,0 +1,254 @@
+---
+// Site-wide popup managed in Keystatic ("Site Popup"). The site is statically
+// generated, so the date window and "already closed this session" checks run
+// client-side; the markup is always rendered when enabled and stays hidden
+// until the script decides to show it.
+import { Image } from 'astro:assets';
+import Button from '@/components/ui/Button.astro';
+import { resolveImage } from '@/utils/resolveImage';
+
+type Props = {
+	popup: {
+		enabled: boolean;
+		title: string;
+		description: string;
+		image: string | null;
+		imageIsPoster: boolean;
+		buttons: readonly { text: string; url: string; style: 'primary' | 'secondary' }[];
+		startDate: string | null;
+		endDate: string | null;
+	} | null;
+};
+
+const { popup } = Astro.props;
+const image = resolveImage(popup?.image);
+const shouldRender = popup?.enabled && (popup.title || image);
+// Poster-only mode: just a full, uncropped image with no text or buttons, sized to the screen.
+const isImageOnly = Boolean(image) && popup?.imageIsPoster && !popup?.title && !popup?.description && !popup?.buttons.length;
+
+const siteHost = (Astro.site ?? new URL('https://tarrytownlocal.com')).host;
+const isExternalUrl = (url: string) => {
+	if (!/^https?:\/\//i.test(url)) return false;
+	return new URL(url).host !== siteHost;
+};
+---
+
+{shouldRender && (
+	<div
+		class="site-popup"
+		id="site-popup"
+		role="dialog"
+		aria-modal="true"
+		aria-labelledby={popup.title ? 'site-popup-title' : undefined}
+		aria-label={popup.title ? undefined : 'Announcement'}
+		data-start={popup.startDate ?? ''}
+		data-end={popup.endDate ?? ''}
+		hidden
+	>
+		<div class="site-popup__backdrop" data-close />
+		<div class:list={["site-popup__panel", { "site-popup__panel--image-only": isImageOnly }]}>
+			<button type="button" class="site-popup__close" data-close aria-label="Close">&times;</button>
+			{image && (
+				popup.imageIsPoster ? (
+					<Image class="site-popup__image" src={image} alt={popup.title} width={1200} loading="lazy" />
+				) : (
+					<Image class="site-popup__image site-popup__image--cropped" src={image} alt={popup.title} width={1120} height={630} loading="lazy" />
+				)
+			)}
+			{!isImageOnly && (popup.title || popup.description || popup.buttons.length > 0) && (
+			<div class="site-popup__content">
+				{popup.title && <h2 class="site-popup__title" id="site-popup-title">{popup.title}</h2>}
+				{popup.description && <p class="site-popup__body">{popup.description}</p>}
+				{popup.buttons.length > 0 && (
+					<div class="site-popup__buttons">
+						{popup.buttons.map((button) => (
+							<Button
+								href={button.url}
+								variant={button.style}
+								target={isExternalUrl(button.url) ? '_blank' : undefined}
+								rel={isExternalUrl(button.url) ? 'noopener noreferrer' : undefined}
+							>
+								{button.text}
+							</Button>
+						))}
+					</div>
+				)}
+			</div>
+			)}
+		</div>
+	</div>
+)}
+
+<style lang="scss">
+	.site-popup {
+		position: fixed;
+		inset: 0;
+		z-index: 200;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: 1.5rem;
+
+		&[hidden] {
+			display: none;
+		}
+
+		&__backdrop {
+			position: absolute;
+			inset: 0;
+			background: rgba(34, 30, 26, 0.55);
+		}
+
+		&__panel {
+			position: relative;
+			width: 100%;
+			max-width: 560px;
+			max-height: 100%;
+			overflow-y: auto;
+			background: var(--color-bg, #FAF6EE);
+			border: 1.5px solid var(--color-charcoal, #221E1A);
+			border-radius: 0;
+			box-shadow: var(--shadow-hard);
+			animation: site-popup-pop 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+		}
+
+		&__close {
+			position: absolute;
+			top: 0.5rem;
+			right: 0.75rem;
+			z-index: 1;
+			background: var(--color-bg, #FAF6EE);
+			border: 1.5px solid var(--color-charcoal, #221E1A);
+			width: 2rem;
+			height: 2rem;
+			font-size: 1.25rem;
+			line-height: 1;
+			color: var(--color-charcoal, #221E1A);
+			cursor: pointer;
+
+			&:hover {
+				background: var(--color-charcoal, #221E1A);
+				color: var(--color-bg, #FAF6EE);
+			}
+		}
+
+		// Posters keep their own proportions at full panel width; everything else
+		// is cropped to a fixed banner so it stays small and the popup stays compact.
+		:global(.site-popup__image) {
+			display: block;
+			width: 100%;
+			height: auto;
+		}
+
+		:global(.site-popup__image--cropped) {
+			aspect-ratio: 16 / 9;
+			object-fit: cover;
+		}
+
+		:global(.site-popup__image + .site-popup__content) {
+			border-top: 1.5px solid var(--color-charcoal, #221E1A);
+		}
+
+		&__panel--image-only {
+			width: fit-content;
+			max-width: 100%;
+			overflow: visible;
+
+			:global(.site-popup__image) {
+				width: auto;
+				max-width: 100%;
+				max-height: calc(100dvh - 3rem - 3px);
+			}
+		}
+
+		&__content {
+			padding: 2rem;
+			text-align: center;
+		}
+
+		&__title {
+			font-family: var(--font-primary), sans-serif;
+			font-size: 1.4rem;
+			font-weight: 800;
+			text-transform: uppercase;
+			letter-spacing: 0.02em;
+			color: var(--color-charcoal, #221E1A);
+			margin: 0 0 0.75rem;
+		}
+
+		&__body {
+			font-size: 0.95rem;
+			line-height: 1.6;
+			color: var(--color-text-muted, #6B6560);
+			margin: 0 0 1.5rem;
+			white-space: pre-line;
+		}
+
+		&__buttons {
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: center;
+			gap: 0.75rem;
+		}
+	}
+
+	@keyframes site-popup-pop {
+		from {
+			opacity: 0;
+			transform: scale(0.95);
+		}
+		to {
+			opacity: 1;
+			transform: scale(1);
+		}
+	}
+</style>
+
+<script>
+	import { deferUntilInteraction } from '@/lib/utils/deferUntilInteraction';
+
+	const SHOW_FALLBACK_MS = 5000;
+	const SESSION_KEY = 'site-popup-closed';
+	const popup = document.getElementById('site-popup');
+
+	if (popup) {
+		const now = new Date();
+		const pad = (value: number) => String(value).padStart(2, '0');
+		const today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+		const { start, end } = popup.dataset;
+
+		const isInDateWindow = (!start || today >= start) && (!end || today <= end);
+		const wasClosedThisSession = sessionStorage.getItem(SESSION_KEY) === 'true';
+
+		const close = () => {
+			popup.hidden = true;
+			document.body.style.removeProperty('overflow');
+			sessionStorage.setItem(SESSION_KEY, 'true');
+		};
+
+		const show = () => {
+			popup.hidden = false;
+			document.body.style.overflow = 'hidden';
+		};
+
+		// Wait for the page to finish loading, then for the visitor to interact
+		// (or a few seconds to pass) so the popup never covers the page on arrival.
+		const deferShow = () => deferUntilInteraction(show, { fallbackMs: SHOW_FALLBACK_MS });
+
+		if (isInDateWindow && !wasClosedThisSession) {
+			if (document.readyState === 'complete') {
+				deferShow();
+			} else {
+				window.addEventListener('load', deferShow, { once: true });
+			}
+		}
+
+		popup.querySelectorAll<HTMLElement>('[data-close]').forEach((el) => {
+			el.addEventListener('click', close);
+		});
+
+		document.addEventListener('keydown', (event) => {
+			if (event.key === 'Escape' && !popup.hidden) close();
+		});
+	}
+</script>

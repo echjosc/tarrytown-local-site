@@ -112,7 +112,7 @@ export default config({
             'Pages': ['homepage', 'restaurantPage', 'bakeryPage', 'groceryPage', 'eventsPage', 'staffPage', 'commitmentsPage', 'contactPage', 'farmersPage'],
             'Calendar': ['events'],
             'Menus': ['menuPage', 'restaurantMenu', 'bakeryMenu'],
-            'Global': ['businessInfo', 'team'],
+            'Global': ['businessInfo', 'team', 'sitePopup'],
             'Blog': ['blogPage', 'posts'],
             'Legal': ['privacyPage', 'termsPage'],
             'Support': ['siteSupport'],
@@ -702,6 +702,56 @@ export default config({
                     label: 'Content',
                     multiline: true,
                     description: 'Separate paragraphs with a blank line.',
+                }),
+            },
+        }),
+        sitePopup: singleton({
+            label: 'Site Popup',
+            path: 'src/content/site-popup/',
+            schema: {
+                enabled: fields.checkbox({
+                    label: 'Show this popup',
+                    description: 'Uncheck to turn the popup off without deleting its content.',
+                    defaultValue: false,
+                }),
+                title: fields.text({ label: 'Title' }),
+                description: fields.text({ label: 'Description', multiline: true }),
+                image: fields.image({
+                    label: 'Image',
+                    description: 'Optional.',
+                    directory: 'src/assets/images/site-popup',
+                    publicPath: '@assets/images/site-popup/',
+                }),
+                imageIsPoster: fields.checkbox({
+                    label: 'This image is a poster or flyer',
+                    description: 'Best left unchecked. Unchecked images are cropped to fit the popup, which keeps the page fast and helps SEO. Only check this if the image has text or details that would get cut off. It will then be shown in full, which makes the page a little slower.',
+                    defaultValue: false,
+                }),
+                buttons: fields.array(
+                    fields.object({
+                        text: fields.text({ label: 'Button Text' }),
+                        url: fields.text({ label: 'Button URL' }),
+                        style: fields.select({
+                            label: 'Button Style',
+                            options: [
+                                { label: 'Primary (filled)', value: 'primary' },
+                                { label: 'Secondary (outlined)', value: 'secondary' },
+                            ],
+                            defaultValue: 'primary',
+                        }),
+                    }),
+                    {
+                        label: 'Buttons',
+                        itemLabel: (props) => props.fields.text.value || 'New Button',
+                    }
+                ),
+                startDate: fields.date({
+                    label: 'Start Date',
+                    description: 'Optional. Leave blank to show right away.',
+                }),
+                endDate: fields.date({
+                    label: 'End Date',
+                    description: 'Optional. The popup stays up through this whole day. Leave blank to show until you turn it off.',
                 }),
             },
         }),
