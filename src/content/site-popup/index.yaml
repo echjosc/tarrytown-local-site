@@ -1,8 +1,10 @@
-enabled: false
-title: Test Popup
+enabled: true
+title: Christmas Catering Pre-Orders Are Open
 description: >-
-  This is a placeholder popup. We are testing thing! Feel free to close if you
-  see this.
+  Let us handle the holiday table. Pre-order roast beef, whole roasted chicken,
+  Chef Steve's Winter Stew, mashed potatoes, gravy, cranberry sauce, dinner
+  rolls and more. Everything is scratch-made with pasture-raised poultry and
+  ingredients from local farms. Quantities are limited, so order soon
 image: '@assets/images/site-popup/image.png'
 imageIsPoster: false
 buttons:
@@ -12,3 +14,8 @@ buttons:
   - text: View Menu
     url: /menu
     style: secondary
+  - text: Pre-Order Now
+    url: https://cash.app/$tarrytownlocal
+    style: primary
+startDate: 2026-12-09
+endDate: 2026-12-20
