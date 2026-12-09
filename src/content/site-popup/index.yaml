@@ -5,15 +5,8 @@ description: >-
   Chef Steve's Winter Stew, mashed potatoes, gravy, cranberry sauce, dinner
   rolls and more. Everything is scratch-made with pasture-raised poultry and
   ingredients from local farms. Quantities are limited, so order soon
-image: '@assets/images/site-popup/image.png'
 imageIsPoster: false
 buttons:
-  - text: View Calendar
-    url: /calendar
-    style: primary
-  - text: View Menu
-    url: /menu
-    style: secondary
   - text: Pre-Order Now
     url: https://cash.app/$tarrytownlocal
     style: primary
