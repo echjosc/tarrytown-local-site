@@ -6,7 +6,9 @@ addressLines:
 phone: (845) 241 8870
 email: info@tarrytownlocal.com
 hours:
-  - days: Wednesday - Saturday
+  - days: Wednesday
+    hours: 9am - Late
+  - days: Thursday - Saturday
     hours: 9am - 7pm
   - days: Sunday
     hours: 9am - 6pm
