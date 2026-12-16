@@ -91,16 +91,16 @@ grains:
       - name: Maverick Spelt
         farm: Small Valley Milling
         location: Halifax, PA
-  - category: Oats
-    varieties:
-      - name: Gehl
-        farm: Small Valley Milling
-        location: Halifax, PA
   - category: Rice
     varieties:
       - name: Black Rice
         farm: Great Joy Family Farm
         location: Pine Bush, NY
+  - category: Rolled Oats
+    varieties:
+      - name: Rolled Oats
+        farm: Gianforte Farm
+        location: Cazenovia, New York
 sampleMenu:
   heading: >-
     Our offerings rotate with the harvest, but this should give you a sense of
