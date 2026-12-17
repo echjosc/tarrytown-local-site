@@ -46,6 +46,18 @@ members:
     socials: []
   - name: Jill Santopietro
     role: Grocery Manager
+    bio: >-
+      Jill Santopietro is the grocery manager at Tarrytown Local, where she
+      brings years of food exploration to the shelves. A cooking instructor,
+      food writer, and recipe developer, Jill founded and ran The Children’s
+      FOOD LAB, bringing hands-on food arts and science discovery labs to New
+      York City students. Her writing, recipes, videos, and food styling have
+      appeared in The New York Times, The New York Times Magazine, Bloomberg
+      Pursuits, Epicurious.com, and The Boston Globe. Jill is passionate about
+      helping folks understand how food grows, how it's processed, and what that
+      means for our health, communities, and environment. At Tarrytown Local,
+      she puts that same curiosity into choosing what’s on the shelves.
+    image: '@assets/images/team/members/4/image.jpeg'
     socials: []
   - name: Rick Krebs
     role: Sous Chef
@@ -54,9 +66,6 @@ members:
       fresh local, ingredients to create unforgettable dining experiences. With
       a background in the arts and decades of experience, he celebrates the
       essence of local cooking.
-    socials: []
-  - name: Edelis Gomez
-    role: Front of House Associate
     socials: []
   - name: Stephanie Wright
     role: Front of House Associate
@@ -72,4 +81,7 @@ members:
     role: Design & Media
     bio: |
       Bio coming soon.
+    socials: []
+  - name: Edelis Gomez
+    role: Front of House Associate
     socials: []
